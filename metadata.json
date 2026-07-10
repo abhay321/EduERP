@@ -1,0 +1,6 @@
+{
+  "name": "EduERP",
+  "description": "Production-ready, enterprise-grade School & College ERP application featuring multi-role dashboards, attendance management, fees portal, and AI insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
