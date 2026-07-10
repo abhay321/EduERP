@@ -102,9 +102,47 @@ This applet is constructed using the absolute best practices of Android Developm
 
 ---
 
-## ⚙️ Compilation & Execution
+## 📱 How to Test & Run
 
-Verify that the application builds successfully:
+EduERP can be tested in two environments: **In-Browser (via Google AI Studio's Streaming Emulator)** or **Locally (via Android Studio)**.
+
+### 1. In-Browser Web Stream Testing (Recommended)
+You can experience and interact with the application directly from your browser without installing any tools:
+* **Real-time Stream**: The application is compiled into a native Android APK and loaded onto a **Streaming Android Emulator** nested inside your Google AI Studio browser interface.
+* **Interact**: Simply click or drag using your cursor to simulate touch taps and swipe gestures. You can use your keyboard to type into search bars, profile inputs, and Gemini prompt boxes.
+* **API Key Integration**: To unlock the server-side Gemini features, make sure to add your **Gemini API Key** into the **Secrets panel** in the AI Studio sidebar. The app will automatically inject this as a secure runtime build variable (`BuildConfig`).
+
+### 2. Local Machine Development & Testing
+To run the app locally on a physical Android device or your own local computer emulator, follow these steps:
+
+#### Step A: Export the Codebase
+1. Click the **Export as ZIP** button or select **Push to GitHub** from the settings menu of AI Studio.
+2. Extract the ZIP file into your local working directory.
+
+#### Step B: Open in Android Studio
+1. Download and install [Android Studio (Ladybug or newer)](https://developer.android.com/studio).
+2. Launch Android Studio and click **Open**. Select the root folder of the extracted project.
+3. Allow Android Studio to sync the Gradle build files automatically (this fetches Jetpack Compose and Room dependencies).
+
+#### Step C: Configure the Gemini API Key
+To utilize the AI Co-Pilot features locally:
+1. Create a `.env` file in the root directory of your project (or copy `.env.example`).
+2. Add your Gemini API key to the file:
+   ```env
+   GEMINI_API_KEY=your_actual_api_key_here
+   ```
+3. The custom `Secrets Gradle Plugin` configured in `app/build.gradle.kts` will read this key at build-time and inject it into `BuildConfig.GEMINI_API_KEY` securely.
+
+#### Step D: Run & Debug
+1. Start an Android Virtual Device (AVD Emulator) from the Device Manager or connect a physical Android device with **USB Debugging** enabled.
+2. Click the green **Run (Play)** button in the top toolbar or press `Shift + F10` on your keyboard.
+3. Android Studio will compile, install, and open the app on your screen.
+
+---
+
+## ⚙️ Compilation & Execution (Command Line)
+
+You can also run standard Gradle CLI commands inside the directory:
 
 ```bash
 # Compile and package the Debug APK
