@@ -58,6 +58,36 @@ EduERP delivers a comprehensive suite of tools organized into dedicated, intuiti
 
 ---
 
+## 🔒 Authentication, Authorization & Role Security (RBAC)
+
+To support seamless evaluations, demonstrations, and dual-mode testing, EduERP handles role permissions using a dynamic architecture. Here is a comparison of how roles are configured for testing versus how they operate in a live production environment.
+
+### 1. Prototype Implementation (Active in this App)
+For demonstration purposes, roles are exposed using an interactive **Role Switcher** on the Home screen dashboard:
+- **Dynamic Session Switching**: Testers can switch between `ADMIN`, `TEACHER`, `STUDENT`, `PARENT`, and `ACCOUNTANT` instantaneously.
+- **Client-Side Authorization Enforcement**: Jetpack Compose and `ViewModel` state flows observe the active role (`currentRole`) dynamically and restrict elements:
+  - **Accountant / Admin**: Granted exclusive access to record fee collections and edit ledgers.
+  - **Teacher / Admin**: Granted access to register student attendance and assign exam grades.
+  - **Student / Parent**: Excluded from administrative write actions; limited strictly to schedules, notice feeds, and personal academic records.
+
+### 2. Production Architecture (Enterprise Standard)
+In a real-world deployed environment, **role-switching is removed** from the user's dashboard. Permissions are secured via strict Administrator-managed flows:
+
+- **Admin-First Provisioning (Administrator Authority)**:
+  - Accounts cannot be self-registered or arbitrary. The **Administrator** is the unique authority responsible for creating and provisioning employee records (Teachers, Accountants) and student files.
+  - Admin tools generate secure login credentials (usernames/emails + generated hashes) and bind them to specific access flags (e.g., `role: "TEACHER"`) inside a secure cloud backend (such as Firebase Auth or a custom database like Google Cloud SQL).
+
+- **Secure Login Flow (Authentication)**:
+  - The entry point of the app becomes a dedicated **Login Screen** instead of a role selector.
+  - Users enter their authorized credentials which are validated server-side.
+  - The server issues a secure token (e.g., JWT) containing signed role scopes.
+
+- **Persistent Client-Side Guarding**:
+  - The Android client receives the token, decodes the verified user role, and stores the user state securely in **Encrypted SharedPreferences** or Jetpack **DataStore**.
+  - The root Navigation Host automatically checks the user's session role on boot and routes them *only* to their authorized portal interface, completely isolating administrative views (like Payroll, Stock, Fees) from unauthorized users.
+
+---
+
 ## 🛠️ Architecture & Tech Stack
 
 This applet is constructed using the absolute best practices of Android Development:
